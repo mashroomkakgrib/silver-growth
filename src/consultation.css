@@ -1,0 +1,55 @@
+.consultation {
+  --consultation-start: 2726;
+  --consultation-height: 867.516;
+  position: relative;
+  z-index: 1;
+  height: calc(var(--consultation-height) * var(--design-unit));
+  background-color: #2a2726;
+}
+
+.consultation-layer {
+  position: absolute;
+  left: calc(var(--x) * var(--design-unit));
+  top: calc((var(--y) - var(--consultation-start)) * var(--design-unit));
+  width: calc(var(--w) * var(--design-unit));
+}
+
+.consultation-pattern {
+  height: calc(419.14 * var(--design-unit));
+  pointer-events: none;
+}
+
+.consultation-ornament {
+  height: auto;
+  pointer-events: none;
+}
+
+.consultation-signup {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: calc(36 * var(--design-unit)) / calc(43 * var(--design-unit)) Constantine, serif;
+  cursor: pointer;
+  transition: color 250ms ease;
+}
+
+.consultation-signup:hover,
+.consultation-signup:focus-visible {
+  color: #edf7ff;
+}
+
+.consultation-signup:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consultation.is-growing .consultation-silver {
+    mask: url("#consultation-growth-mask");
+  }
+
+  .consultation-pattern path {
+    stroke-dasharray: var(--revealed, 0) 1;
+    opacity: min(1, calc(var(--revealed, 0) * 90));
+  }
+}

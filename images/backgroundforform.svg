@@ -1,0 +1,20 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_g_773_62)">
+<rect x="-179.887" y="-287.316" width="1639.77" height="1374.63" rx="506.303" fill="url(#paint0_radial_773_62)"/>
+</g>
+<defs>
+<filter id="filter0_g_773_62" x="-243.022" y="-350.452" width="1766.04" height="1500.9" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.33509352803230286 0.33509352803230286" numOctaves="3" seed="9292" />
+<feDisplacementMap in="shape" scale="126.27071380615234" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_773_62">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<radialGradient id="paint0_radial_773_62" cx="0" cy="0" r="1" gradientTransform="matrix(7.55412 630.931 -842.501 27.7657 632.446 456.386)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A1C8E5"/>
+<stop offset="1" stop-color="#A1C8E5" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

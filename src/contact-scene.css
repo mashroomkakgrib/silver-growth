@@ -1,0 +1,187 @@
+.landing-frame {
+  --contact-exit-height: max(0px, calc(32svh - 190 * var(--design-unit)));
+}
+
+.first-contact {
+  --scene-top: 3330;
+  --contact-unit: min(var(--design-unit), calc(100svh / 683));
+  --contact-length: 3750;
+  --contact-heading-height: calc(267.18 * var(--design-unit));
+  --contact-track-height: calc(100svh + var(--contact-length) * var(--contact-unit));
+}
+
+.contact-heading {
+  position: relative;
+  height: var(--contact-heading-height);
+}
+
+.contact-ornament {
+  --x: 169.26;
+  --y: 3358.42;
+  --image-width: 870;
+}
+
+.contact-first {
+  --x: 44.8;
+  --y: 3376;
+}
+
+.contact-second {
+  --x: 482.23;
+  --y: 3434;
+}
+
+.contact-track {
+  display: none;
+}
+
+.contact-static {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-stage,
+.contact-static-stage {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background-color: #2a2726;
+}
+
+.contact-static-stage {
+  position: relative;
+}
+
+.contact-artboard {
+  position: relative;
+  width: calc(1280 * var(--contact-unit));
+  height: calc(683 * var(--contact-unit));
+  font-size: calc(26 * var(--contact-unit));
+  line-height: calc(31 * var(--contact-unit));
+}
+
+.contact-art {
+  position: absolute;
+  left: calc(var(--art-x, 0) * var(--contact-unit));
+  top: calc(var(--art-y, 0) * var(--contact-unit));
+  width: calc(var(--art-width, 0) * var(--contact-unit));
+  height: auto;
+  opacity: var(--art-opacity, 1);
+  transform: translate(
+    calc(var(--art-dx, 0) * var(--contact-unit)),
+    calc(var(--art-dy, 0) * var(--contact-unit))
+  );
+  pointer-events: none;
+}
+
+.contact-number {
+  position: absolute;
+  left: calc(300.4 * var(--contact-unit));
+  top: calc(39.82 * var(--contact-unit));
+  font-size: calc(75 * var(--contact-unit));
+}
+
+.contact-copy {
+  position: absolute;
+  left: calc(730.31 * var(--contact-unit));
+  top: calc(498.83 * var(--contact-unit));
+  width: calc(505.08 * var(--contact-unit));
+}
+
+.contact-caption-first .contact-copy {
+  left: calc(707.3 * var(--contact-unit));
+  top: calc(477.88 * var(--contact-unit));
+  width: calc(527.9 * var(--contact-unit));
+}
+
+.contact-glow {
+  --art-x: 167;
+  --art-y: -16.65;
+  --art-width: 946;
+}
+
+.contact-static-stage:not(:first-child) .contact-glow {
+  --art-y: 4.37;
+}
+
+.contact-box {
+  --art-x: 375.83;
+  --art-y: 112.96;
+  --art-width: 539;
+}
+
+.contact-silver {
+  --art-x: 539.24;
+  --art-y: 241.09;
+  --art-width: 150;
+}
+
+.contact-hand {
+  --art-x: 511.25;
+  --art-y: -49.77;
+  --art-width: 623;
+}
+
+.contact-receiving {
+  --art-x: 300.4;
+  --art-y: 122.27;
+  --art-width: 510;
+}
+
+.contact-soft-silver {
+  --art-x: 486.31;
+  --art-y: 323.27;
+  --art-width: 146;
+}
+
+.contact-morph {
+  /* The shared anchor is the centre of the moving piece, not its top-left. */
+  left: calc(var(--metal-x, 0) * var(--contact-unit));
+  top: calc(var(--metal-y, 0) * var(--contact-unit));
+  width: calc(var(--metal-size, 0) * var(--contact-unit));
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-js .first-contact:not(.contact-ready, .contact-fallback) {
+    /* Keep subsequent anchors stable while the Canvas assets decode. */
+    min-height: calc(var(--contact-heading-height) + var(--contact-track-height) + var(--contact-exit-height));
+  }
+
+  .contact-ready .contact-static {
+    display: none;
+  }
+
+  .contact-ready .contact-track {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: var(--contact-track-height);
+  }
+
+  .contact-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .contact-stage .contact-caption {
+    position: absolute;
+    inset: 0;
+    opacity: var(--caption-opacity, 0);
+    pointer-events: none;
+  }
+
+  .first-contact.contact-ready::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: var(--contact-exit-height);
+    background-color: #2a2726;
+  }
+}

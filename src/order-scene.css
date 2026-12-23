@@ -1,0 +1,101 @@
+@property --order-silver-phase {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+.order-scene {
+  --order-start: 3593.516;
+  --order-height: calc(4352 - var(--order-start));
+  position: relative;
+  z-index: 1;
+  height: calc(var(--order-height) * var(--design-unit));
+  background-color: #2a2726;
+}
+
+.order-art {
+  position: absolute;
+  inset: 0;
+  /* The Figma frame intentionally crops the box and glow at the lower edge. */
+  overflow: clip;
+  pointer-events: none;
+}
+
+.order-layer {
+  position: absolute;
+  left: calc(var(--x) * var(--design-unit));
+  top: calc((var(--y) - var(--order-start)) * var(--design-unit));
+  width: calc(var(--w) * var(--design-unit));
+}
+
+:is(img, svg.order-ornament).order-layer {
+  height: auto;
+  display: block;
+}
+
+.order-title {
+  font-size: calc(109.6382 * var(--design-unit));
+}
+
+.order-box {
+  opacity: 0.69;
+}
+
+.order-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: calc(36 * var(--design-unit)) / calc(43 * var(--design-unit)) Constantine, serif;
+  cursor: pointer;
+  transition: color 250ms ease;
+}
+
+.order-button:hover,
+.order-button:focus-visible {
+  color: #edf7ff;
+}
+
+.order-button:focus-visible {
+  outline: none;
+}
+
+.order-credits {
+  position: absolute;
+  left: calc(44.8 * var(--design-unit));
+  bottom: calc(18 * var(--design-unit));
+  color: #cbdfee;
+  font: calc(19 * var(--design-unit)) / calc(24 * var(--design-unit)) Constantine, serif;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-art {
+    opacity: var(--order-reveal, 1);
+  }
+
+  .order-box,
+  .order-silver {
+    transform: translateY(calc((1 - var(--order-reveal, 1)) * 32 * var(--design-unit)));
+  }
+
+  .order-box {
+    animation: order-box-float 9.2s ease-in-out infinite;
+  }
+
+  .order-silver {
+    translate: calc(sin(var(--order-silver-phase)) * 2.5 * var(--design-unit))
+      calc(cos(var(--order-silver-phase)) * -5 * var(--design-unit));
+    animation: order-silver-float 6.4s linear infinite;
+  }
+}
+
+@keyframes order-box-float {
+  0%, 100% { translate: 0 calc(-1.6 * var(--design-unit)); }
+  50% { translate: 0 calc(1.6 * var(--design-unit)); }
+}
+
+@keyframes order-silver-float {
+  from { --order-silver-phase: 0turn; }
+  to { --order-silver-phase: 1turn; }
+}

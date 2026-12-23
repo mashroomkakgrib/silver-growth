@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Серебряная поросль</title>
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg" />
+    <style>
+      html { background-color: #2a2726; }
+      .loader-active:not(.loader-revealing) .landing-frame { visibility: hidden; }
+    </style>
+    <link rel="preload" as="image" href="/images/texture.png" />
+    <link rel="preload" as="image" href="/images/firstpiece.png" />
+    <link rel="preload" as="font" type="font/ttf" href="/fonts/Wolgast%20Two%20Normal%20Cyr.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="/fonts/Constantine.ttf" crossorigin />
+    <script>
+      document.documentElement.classList.add("landing-js");
+      const entryType = performance.getEntriesByType("navigation")[0]?.type;
+      if (entryType === "reload") {
+        history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
+      if (!location.hash && entryType !== "back_forward") {
+        document.documentElement.classList.add("loader-active", "intro-pending");
+        window.setTimeout(() => {
+          if (!document.documentElement.classList.contains("loader-active")) return;
+          document.documentElement.classList.remove("loader-active", "loader-revealing", "intro-pending");
+          document.querySelector(".landing-frame")?.removeAttribute("inert");
+        }, 8500);
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" hidden aria-hidden="true">
+      <img class="loader-glow" src="/images/gr.png" width="448" height="421" alt="" />
+      <svg class="loader-pattern" viewBox="0 0 390 297" width="390" height="297" preserveAspectRatio="none">
+        <mask id="loader-growth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="297">
+          <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+            <!-- The central junction feeds the upright stem and then the side shoots. -->
+            <path pathLength="1" data-loader-growth="0 .21" stroke-width="19"
+              d="M 201 174 C 216 163 226 142 232 117 C 244 83 263 49 248 27 C 230 1 211 12 205 31 Q 199 44 213 49" />
+            <path pathLength="1" data-loader-growth=".09 .34" stroke-width="17"
+              d="M 218 151 C 221 129 222 108 208 95 C 193 82 178 98 184 117 C 193 146 222 137 220 107 C 220 91 200 86 205 69" />
+            <path pathLength="1" data-loader-growth=".16 .41" stroke-width="16"
+              d="M 222 150 C 236 139 239 112 248 96 C 260 74 280 78 281 103 C 282 134 268 149 251 158" />
+            <path pathLength="1" data-loader-growth=".11 .45" stroke-width="17"
+              d="M 206 168 C 196 152 188 130 174 119 C 155 108 134 121 136 136 C 138 152 159 168 183 166 Q 197 164 203 174" />
+            <path pathLength="1" data-loader-growth=".12 .31" stroke-width="15"
+              d="M 208 165 C 217 146 199 144 193 128 Q 188 146 201 158" />
+            <path pathLength="1" data-loader-growth=".24 .51" stroke-width="18"
+              d="M 213 169 C 229 166 248 161 277 148 C 294 139 302 125 319 132 C 340 142 356 146 370 131 C 388 112 361 92 341 101 Q 322 107 311 126" />
+            <path pathLength="1" data-loader-growth=".37 .52" stroke-width="15"
+              d="M 275 148 C 278 139 276 136 277 129" />
+            <path pathLength="1" data-loader-growth=".41 .55" stroke-width="13"
+              d="M 277 149 Q 280 156 274 166" />
+            <path pathLength="1" data-loader-growth=".39 .69" stroke-width="18"
+              d="M 278 149 C 293 153 319 151 326 166 C 337 188 302 204 276 197 C 248 192 245 170 217 173" />
+            <path pathLength="1" data-loader-growth=".32 .63" stroke-width="16"
+              d="M 203 174 C 194 171 182 166 164 167 C 134 168 131 180 106 183 C 81 188 56 177 43 165 C 21 145 28 127 48 134 Q 60 139 67 127" />
+            <path pathLength="1" data-loader-growth=".48 .75" stroke-width="17"
+              d="M 131 173 C 101 168 86 150 73 125 C 66 109 55 95 43 90 C 25 82 5 97 5 111 Q 5 118 10 123" />
+            <path pathLength="1" data-loader-growth=".37 .64" stroke-width="16"
+              d="M 194 174 C 181 174 166 180 155 191 C 137 202 118 210 110 233 C 96 264 117 287 143 278 C 167 270 177 248 169 228 Q 164 215 174 207" />
+            <path pathLength="1" data-loader-growth=".44 .71" stroke-width="20"
+              d="M 191 176 C 203 176 199 196 194 204 Q 182 215 171 205 C 161 198 158 187 168 175" />
+            <path pathLength="1" data-loader-growth=".47 .68" stroke-width="15"
+              d="M 159 187 Q 148 193 135 183" />
+            <path pathLength="1" data-loader-growth=".52 .73" stroke-width="13"
+              d="M 158 195 Q 150 205 139 201" />
+            <path pathLength="1" data-loader-growth=".48 .83" stroke-width="17"
+              d="M 208 174 C 215 184 223 194 239 199 C 259 205 255 220 242 229 Q 235 232 231 229" />
+            <path pathLength="1" data-loader-growth=".51 .91" stroke-width="16"
+              d="M 207 177 C 198 192 218 207 236 204 C 253 202 250 189 238 177 C 230 169 223 173 216 169" />
+            <path pathLength="1" data-loader-growth=".78 1" stroke-width="12"
+              d="M 246 194 C 247 205 255 210 249 218" />
+          </g>
+        </mask>
+        <image class="loader-silver" href="/images/forloading.png" width="390" height="297" mask="url(#loader-growth-mask)" />
+      </svg>
+    </div>
+    <main class="landing-frame">
+      <section class="scene introduction" aria-labelledby="landing-title">
+        <div class="layer hero-glow" aria-hidden="true"></div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="layer first-pattern" viewBox="0 0 712 1203" width="712" height="1203">
+            <mask id="first-growth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="712" height="1203">
+              <g class="growth-strokes" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                <!-- The main shoot is split where the original silver changes thickness. -->
+                <path pathLength="1" data-growth="0 0.12" stroke-width="32"
+                  d="M 492 150 C 478 164 445 181 404 180 C 361 182 332 169 288 161 C 257 153 226 146 199 153" />
+                <path pathLength="1" data-growth="0.11 0.23" stroke-width="60"
+                  d="M 201 152 C 164 155 130 175 97 205 C 74 223 62 258 89 282" />
+                <path pathLength="1" data-growth="0.22 0.29" stroke-width="25"
+                  d="M 80 279 C 98 300 142 312 170 291 Q 184 277 165 282" />
+                <path pathLength="1" data-growth="0.275 0.375" stroke-width="20"
+                  d="M 173 290 C 149 291 154 259 169 240 C 192 208 227 219 249 241 C 271 263 267 298 301 314" />
+                <path pathLength="1" data-growth="0.37 0.51" stroke-width="32"
+                  d="M 301 312 C 290 335 271 346 235 351 C 254 374 269 393 279 432 C 281 455 290 481 275 505" />
+                <path pathLength="1" data-growth="0.49 0.58" stroke-width="47"
+                  d="M 279 490 C 274 527 236 545 188 563 C 159 573 146 596 138 625" />
+                <path pathLength="1" data-growth="0.57 0.72" stroke-width="30"
+                  d="M 139 622 C 126 666 135 704 172 708 C 198 710 221 704 243 726 C 263 745 278 774 268 798 C 262 818 234 831 220 851" />
+                <path pathLength="1" data-growth="0.715 0.85" stroke-width="44"
+                  d="M 222 848 C 208 866 201 892 206 916 C 210 945 222 972 255 969 C 290 966 309 944 333 924 C 354 908 382 892 405 911" />
+                <path pathLength="1" data-growth="0.845 0.943" stroke-width="30"
+                  d="M 405 909 C 427 928 395 949 399 976 C 402 1000 423 991 443 960 C 461 932 483 923 510 935 C 544 947 555 974 585 988 C 613 1004 629 987 646 997" />
+                <path pathLength="1" data-growth="0.939 1" stroke-width="27"
+                  d="M 644 997 C 670 1012 669 1047 641 1045 C 610 1043 614 1068 631 1085 C 654 1101 656 1111 640 1130 C 627 1144 621 1160 627 1186" />
+
+                <!-- Branches start after the mask reaches their junction with the main shoot. -->
+                <path pathLength="1" data-growth="0.01 0.07" stroke-width="26"
+                  d="M 486 158 Q 475 151 485 134 M 487 156 Q 504 168 523 154" />
+                <path pathLength="1" data-growth="0.105 0.165" stroke-width="32"
+                  d="M 244 154 C 267 159 277 179 281 194 Q 288 208 303 212" />
+                <path pathLength="1" data-growth="0.182 0.258" stroke-width="26"
+                  d="M 116 190 C 111 157 137 130 158 111 C 180 86 178 63 195 42 Q 203 27 221 29" />
+                <path pathLength="1" data-growth="0.228 0.272" stroke-width="22"
+                  d="M 180 79 C 198 57 222 44 248 60" />
+
+                <!-- Radial offshoots on the first rosette. -->
+                <path pathLength="1" data-growth="0.356 0.419" stroke-width="23"
+                  d="M 297 319 C 296 285 307 251 286 223 M 304 315 C 305 287 339 285 340 251" />
+                <path pathLength="1" data-growth="0.371 0.431" stroke-width="20"
+                  d="M 291 318 C 279 309 252 290 232 309 M 289 325 Q 262 327 252 348" />
+                <path pathLength="1" data-growth="0.379 0.447" stroke-width="23"
+                  d="M 304 314 C 327 320 349 330 362 299 M 304 323 C 330 329 342 369 362 348" />
+                <path pathLength="1" data-growth="0.387 0.464" stroke-width="21"
+                  d="M 301 321 C 311 348 301 378 330 400 M 298 326 C 291 352 270 355 280 394" />
+
+                <path pathLength="1" data-growth="0.413 0.53" stroke-width="22"
+                  d="M 243 360 C 215 344 182 323 143 331 C 101 337 56 370 44 409 C 29 454 53 464 66 441 Q 62 427 65 420" />
+                <path pathLength="1" data-growth="0.438 0.53" stroke-width="43"
+                  d="M 234 349 C 185 346 143 352 122 384 C 112 402 109 433 94 454 Q 86 468 72 482" />
+                <path pathLength="1" data-growth="0.453 0.505" stroke-width="34"
+                  d="M 188 351 C 172 360 172 381 156 396 Q 147 398 133 394" />
+                <path pathLength="1" data-growth="0.475 0.537" stroke-width="27"
+                  d="M 280 498 C 313 482 312 441 327 441 Q 340 433 360 461 M 292 495 Q 321 470 339 483" />
+                <path pathLength="1" data-growth="0.536 0.607" stroke-width="24"
+                  d="M 147 591 C 158 558 193 544 187 506 Q 183 478 156 495" />
+                <path pathLength="1" data-growth="0.552 0.63" stroke-width="20"
+                  d="M 138 603 C 141 571 171 552 155 519 C 136 487 103 520 117 549" />
+                <path pathLength="1" data-growth="0.568 0.668" stroke-width="26"
+                  d="M 143 585 C 126 606 101 628 96 653 C 88 689 134 712 171 706" />
+                <path pathLength="1" data-growth="0.65 0.734" stroke-width="20"
+                  d="M 219 711 C 196 686 196 645 211 616 C 231 577 269 593 262 620 Q 253 637 248 620" />
+                <path pathLength="1" data-growth="0.686 0.758" stroke-width="32"
+                  d="M 266 774 C 246 758 219 754 197 761 C 162 762 168 726 184 737 Q 193 744 185 755 M 219 758 Q 210 776 193 796" />
+                <path pathLength="1" data-growth="0.761 0.839" stroke-width="23"
+                  d="M 255 966 C 230 943 232 913 248 887 C 269 854 290 861 293 882 C 295 899 276 915 271 896" />
+                <path pathLength="1" data-growth="0.804 0.865" stroke-width="27"
+                  d="M 325 930 C 300 945 304 983 264 1017" />
+                <path pathLength="1" data-growth="0.917 0.961" stroke-width="14"
+                  d="M 507 935 C 523 944 542 971 524 998" />
+                <path pathLength="1" data-growth="0.931 0.98" stroke-width="21"
+                  d="M 568 975 Q 591 985 613 954" />
+              </g>
+              <g class="growth-stars" fill="white">
+                <ellipse data-growth="0.17 0.226" cx="399" cy="248" rx="33" ry="38" />
+                <ellipse data-growth="0.47 0.53" cx="229" cy="461" rx="29" ry="37" />
+                <ellipse data-growth="0.722 0.776" cx="325" cy="829" rx="30" ry="39" />
+              </g>
+            </mask>
+            <clipPath id="silver-neck-base">
+              <rect width="712" height="1130" />
+            </clipPath>
+            <clipPath id="silver-neck-contour">
+              <path class="silver-neck-outline" />
+            </clipPath>
+            <image class="growth-raster" href="/images/firstpattern.png" width="712" height="1203" mask="url(#first-growth-mask)" />
+            <g class="silver-neck">
+              <image href="/images/firstpattern.png" width="712" height="1203" clip-path="url(#silver-neck-contour)" />
+            </g>
+          </svg>
+          <img class="layer hero-silver" src="/images/firstpiece.png" width="546" height="329" alt="" />
+        </div>
+        <img class="layer title-ornament" src="/images/patternsforheading1.svg" alt="" />
+        <h1 id="landing-title" class="script-heading">
+          <span class="layer title-first">Серебряная</span>
+          <span class="layer title-second">поросль</span>
+        </h1>
+
+        <nav aria-label="Разделы лендинга">
+          <ul class="landing-nav">
+            <li class="layer nav-about"><a href="#about">об украшении</a></li>
+            <li class="layer nav-essence"><a href="#principle">сущность</a></li>
+            <li class="layer nav-consultation"><a href="#consultation">консультация</a></li>
+            <li class="layer nav-order"><a href="#order">заказать</a></li>
+          </ul>
+        </nav>
+
+        <p class="hero-tagline">
+          <span class="layer tagline-first">Живое украшение,<br />которое</span>
+          <span class="layer tagline-second">растёт<br />и отражает вас</span>
+        </p>
+
+        <div class="hero-question">
+          <img class="layer question-ornament" src="/images/patternsforheading2.svg" alt="" />
+          <h2 class="script-heading question-heading">
+            <span class="layer question-first">Хочется узнать</span>
+            <span class="layer question-second">себя лучше?</span>
+          </h2>
+          <div class="layer question-copy">
+            <p>Даже маленькие детали могут рассказать<br /> о нас больше, чем мы привыкли замечать.</p>
+            <p>А что, если бы существовала вещь, способная<br /> отражать наши особенности и помогать нам<br /> по-новому взглянуть на себя?</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="scene jewelry" id="about" tabindex="-1" aria-labelledby="jewelry-title">
+        <div class="jewelry-display">
+          <img class="layer jewelry-box" src="/images/box1.png" alt="" />
+          <div class="layer jewelry-silver" aria-hidden="true">
+            <div class="silver-portrait">
+              <img class="silver-original" src="/images/firstpiece.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="layer silver-flight" aria-hidden="true">
+          <div class="silver-flight-pose">
+            <canvas width="448" height="448"></canvas>
+            <img class="silver-original" src="/images/firstpiece.png" alt="" />
+          </div>
+        </div>
+        <img class="layer jewelry-ornament" src="/images/patternsforheading3.svg" alt="" />
+        <h2 class="script-heading" id="jewelry-title">
+          <span class="layer jewelry-first">Серебряная</span>
+          <span class="layer jewelry-second">поросль</span>
+        </h2>
+        <p class="layer jewelry-copy">Это живое украшение,<br /> которое растёт<br /> и меняется вместе с вами</p>
+        <p class="layer jewelry-detail">Каждый прожитый день, маленькая<br /> радость или большое событие могут<br /> стать частью его узора</p>
+      </section>
+
+      <section class="first-contact" id="principle" tabindex="-1" aria-labelledby="contact-title">
+        <header class="contact-heading">
+          <img class="layer contact-ornament" src="/images/patternsforheading4.svg" alt="" />
+          <h2 class="script-heading" id="contact-title">
+            <span class="layer contact-first">Как поросль начинает</span>
+            <span class="layer contact-second">отражать вас?</span>
+          </h2>
+        </header>
+
+        <div class="contact-track">
+          <div class="contact-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art contact-box" src="/images/box2.png" alt="" />
+                <canvas class="contact-art contact-receiving" width="510" height="523" aria-hidden="true"></canvas>
+                <canvas class="contact-art contact-morph" width="384" height="384" aria-hidden="true"></canvas>
+                <img class="contact-art contact-hand" src="/images/handtake.png" alt="" />
+              </div>
+              <div class="contact-captions"></div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="contact-static" aria-label="Этапы роста серебряного браслета">
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art contact-box" src="/images/box2.png" alt="" />
+                <img class="contact-art contact-silver" src="/images/smallpicefor01.png" alt="" />
+                <img class="contact-art contact-hand" src="/images/handtake.png" alt="Рука берёт серебро из коробочки" />
+              </div>
+              <div class="contact-caption contact-caption-first">
+                <p class="script-heading contact-number">01</p>
+                <p class="contact-copy">При первом контакте живое серебро начинает знакомиться с вами, воспринимая особенности вашей личности</p>
+              </div>
+            </div>
+          </li>
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art contact-receiving" src="/images/handforbracelet.png" alt="Кисть, на которую передают серебро" />
+                <img class="contact-art contact-soft-silver" src="/images/sculptpiece.png" alt="" />
+              </div>
+              <div class="contact-caption">
+                <p class="script-heading contact-number">02</p>
+                <p class="contact-copy">Вы выбираете место, на котором хотите носить украшение, а после оно разрастается, формируя первые узоры</p>
+              </div>
+            </div>
+          </li>
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art" style="--art-x:300.4; --art-y:39.82; --art-width:640" src="/images/handbracelet1.png" alt="Первая форма браслета на запястье" />
+              </div>
+              <div class="contact-caption">
+                <p class="script-heading contact-number">03</p>
+                <p class="contact-copy">В этот момент очень важно, стараться оставаться неподвижным, для создания первоначальной формы</p>
+              </div>
+            </div>
+          </li>
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art" style="--art-x:289.81; --art-y:32.54; --art-width:661" src="/images/handbracelet2.png" alt="Браслет с первыми ответвлениями" />
+              </div>
+              <div class="contact-caption">
+                <p class="script-heading contact-number">04</p>
+                <p class="contact-copy">Со временем поросль меняет свой вид, где каждая деталь пропитана вашими эмоцииями</p>
+              </div>
+            </div>
+          </li>
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art" style="--art-x:332.16; --art-y:72.23; --art-width:616" src="/images/handbracelet3.png" alt="Браслет с разросшимися ответвлениями" />
+              </div>
+              <div class="contact-caption">
+                <p class="script-heading contact-number">04</p>
+                <p class="contact-copy">Со временем поросль меняет свой вид, где каждая деталь пропитана вашими эмоцииями</p>
+              </div>
+            </div>
+          </li>
+          <li class="contact-static-stage">
+            <div class="contact-artboard">
+              <div class="contact-visual">
+                <img class="contact-art contact-glow" src="/images/backgroundsmall.png" alt="" />
+                <img class="contact-art" style="--art-x:357.06; --art-y:83.33; --art-width:527" src="/images/handbracelet4.png" alt="Итоговая форма серебряного браслета" />
+              </div>
+              <div class="contact-caption">
+                <p class="script-heading contact-number">04</p>
+                <p class="contact-copy">Невозможно заранее предугадать, каким получится украшение, в чём и заключается его особенность</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="essence" aria-label="Сущность серебряной поросли">
+        <svg class="essence-pattern" viewBox="0 0 1252 1872" width="1252" height="1872" preserveAspectRatio="none" aria-hidden="true">
+          <mask id="essence-growth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1252" height="1872">
+            <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Upper curls, from the fine tip through the wide crest to the right-hand fork. -->
+              <path pathLength="1" data-essence-growth="0 0.065" stroke-width="22"
+                d="M 327 35 C 321 16 276 31 259 54 C 241 81 259 113 292 107 C 333 101 383 43 438 26" />
+              <path pathLength="1" data-essence-growth="0.061 0.115" stroke-width="78"
+                d="M 438 26 C 498 5 565 40 554 85 C 549 113 511 111 502 146" />
+              <path pathLength="1" data-essence-growth="0.111 0.192" stroke-width="18"
+                d="M 502 142 C 491 185 523 207 564 210 C 645 225 717 181 766 145 C 812 112 854 100 900 115" />
+              <path pathLength="1" data-essence-growth="0.132 0.162" stroke-width="30"
+                d="M 568 209 C 543 205 539 190 550 171 Q 558 157 561 166" />
+              <path pathLength="1" data-essence-growth="0.187 0.208" stroke-width="25"
+                d="M 890 113 Q 911 113 925 74" />
+              <path pathLength="1" data-essence-growth="0.188 0.229" stroke-width="35"
+                d="M 900 114 C 924 125 932 162 925 179 Q 920 205 875 233" />
+              <path pathLength="1" data-essence-growth="0.196 0.262" stroke-width="37"
+                d="M 904 116 C 933 143 957 155 995 163 C 1050 171 1063 204 1032 221 C 996 239 947 190 876 233" />
+              <path pathLength="1" data-essence-growth="0.219 0.251" stroke-width="16"
+                d="M 926 181 Q 970 161 998 163" />
+              <path pathLength="1" data-essence-growth="0.232 0.298" stroke-width="28"
+                d="M 885 225 C 846 246 803 248 758 238 C 708 222 684 217 648 240 C 616 258 626 291 653 286" />
+              <path pathLength="1" data-essence-growth="0.245 0.287" stroke-width="53"
+                d="M 801 241 C 761 238 719 229 690 233 Q 664 235 648 244" />
+              <path pathLength="1" data-essence-growth="0.25 0.291" stroke-width="24"
+                d="M 745 239 Q 720 248 741 279" />
+              <path pathLength="1" data-essence-growth="0.235 0.299" stroke-width="27"
+                d="M 883 230 C 866 267 818 307 778 296 C 742 288 732 253 774 242" />
+
+              <!-- The shallow sweep feeds the left-hand hooks and rejoins the central spiral. -->
+              <path pathLength="1" data-essence-growth="0.192 0.242" stroke-width="51"
+                d="M 1104 286 C 1090 265 1106 248 1124 264 C 1147 282 1112 310 1098 310 C 1069 314 1024 282 993 276" />
+              <path pathLength="1" data-essence-growth="0.213 0.244" stroke-width="28"
+                d="M 1123 263 C 1095 250 1075 268 1057 275 Q 1041 282 994 276" />
+              <path pathLength="1" data-essence-growth="0.239 0.312" stroke-width="24"
+                d="M 994 275 C 918 259 874 292 814 320 C 762 346 700 355 640 334 C 566 310 536 269 459 274 C 421 270 390 276 363 281" />
+              <path pathLength="1" data-essence-growth="0.307 0.351" stroke-width="82"
+                d="M 365 282 C 304 287 250 307 211 347 C 190 370 184 393 181 410" />
+              <path pathLength="1" data-essence-growth="0.309 0.341" stroke-width="26"
+                d="M 421 274 C 382 282 352 315 347 350" />
+              <path pathLength="1" data-essence-growth="0.344 0.38" stroke-width="44"
+                d="M 182 406 C 173 450 132 462 124 429 Q 117 411 140 415" />
+              <path pathLength="1" data-essence-growth="0.313 0.366" stroke-width="66"
+                d="M 361 282 C 324 294 317 323 338 357 Q 353 380 366 388" />
+              <path pathLength="1" data-essence-growth="0.351 0.394" stroke-width="25"
+                d="M 343 361 C 371 415 427 385 474 371 C 517 355 565 367 569 397" />
+              <path pathLength="1" data-essence-growth="0.383 0.437" stroke-width="42"
+                d="M 568 391 C 583 409 550 421 526 415 C 462 404 422 405 369 432" />
+              <path pathLength="1" data-essence-growth="0.424 0.452" stroke-width="34"
+                d="M 376 430 C 333 446 282 422 273 460" />
+              <path pathLength="1" data-essence-growth="0.429 0.475" stroke-width="30"
+                d="M 363 432 C 309 449 290 485 305 516 C 317 549 271 562 241 542 C 202 542 164 530 136 551" />
+              <path pathLength="1" data-essence-growth="0.448 0.486" stroke-width="23"
+                d="M 299 477 C 276 510 263 538 239 548 Q 233 560 223 577" />
+              <path pathLength="1" data-essence-growth="0.471 0.503" stroke-width="51"
+                d="M 139 550 C 113 560 106 592 132 613 C 155 624 207 613 185 588" />
+              <path pathLength="1" data-essence-growth="0.39 0.458" stroke-width="61"
+                d="M 568 398 C 559 431 582 437 601 459 C 620 482 625 509 595 523 C 568 544 546 535 526 521" />
+              <path pathLength="1" data-essence-growth="0.447 0.495" stroke-width="20"
+                d="M 535 526 C 513 515 515 481 495 465 C 462 435 421 459 411 485 C 395 524 427 557 477 546 C 522 536 545 532 581 535" />
+              <path pathLength="1" data-essence-growth="0.446 0.509" stroke-width="15"
+                d="M 592 526 C 620 548 655 546 681 538 C 709 530 715 499 753 499 C 804 498 815 562 783 555" />
+              <path pathLength="1" data-essence-growth="0.479 0.54" stroke-width="39"
+                d="M 686 536 C 658 559 653 587 617 614 C 580 646 550 663 513 647" />
+              <path pathLength="1" data-essence-growth="0.516 0.555" stroke-width="70"
+                d="M 550 654 C 517 644 486 639 464 658 Q 442 677 487 688" />
+              <path pathLength="1" data-essence-growth="0.507 0.542" stroke-width="29"
+                d="M 685 602 C 646 614 619 626 594 654 Q 588 664 606 678" />
+              <path pathLength="1" data-essence-growth="0.522 0.577" stroke-width="36"
+                d="M 540 649 C 565 654 576 691 617 683 C 667 674 716 612 770 609" />
+              <path pathLength="1" data-essence-growth="0.485 0.569" stroke-width="27"
+                d="M 686 538 C 670 561 676 599 706 602 C 748 607 811 594 853 608" />
+              <path pathLength="1" data-essence-growth="0.509 0.54" stroke-width="15"
+                d="M 685 583 Q 669 602 629 614" />
+
+              <!-- Pointed growth follows the thin stems between the webs. -->
+              <path pathLength="1" data-essence-growth="0.526 0.568" stroke-width="58"
+                d="M 827 605 C 879 601 915 618 926 646 Q 939 674 901 687" />
+              <path pathLength="1" data-essence-growth="0.541 0.566" stroke-width="23"
+                d="M 850 610 C 863 621 914 637 902 671 Q 901 694 875 709" />
+              <path pathLength="1" data-essence-growth="0.560 0.602" stroke-width="29"
+                d="M 903 684 C 890 703 886 725 903 738 C 911 750 942 731 956 715 C 979 697 1025 680 1064 668" />
+              <path pathLength="1" data-essence-growth="0.566 0.603" stroke-width="35"
+                d="M 888 699 C 865 722 832 708 807 738 C 795 754 829 757 825 788 Q 824 814 809 839" />
+              <path pathLength="1" data-essence-growth="0.570 0.614" stroke-width="53"
+                d="M 881 708 C 863 719 869 746 892 745 C 941 728 980 727 1031 714 Q 1072 703 1122 695" />
+              <path pathLength="1" data-essence-growth="0.581 0.628" stroke-width="34"
+                d="M 888 749 C 873 790 836 784 810 844 C 797 871 797 910 824 925" />
+              <path pathLength="1" data-essence-growth="0.606 0.647" stroke-width="42"
+                d="M 799 870 C 778 917 722 931 684 965 C 648 988 607 1013 600 979" />
+              <path pathLength="1" data-essence-growth="0.625 0.655" stroke-width="21"
+                d="M 797 901 C 813 924 816 942 777 948 Q 742 959 712 982" />
+              <path pathLength="1" data-essence-growth="0.628 0.650" stroke-width="12"
+                d="M 817 928 C 855 929 893 910 932 895" />
+              <path pathLength="1" data-essence-growth="0.643 0.663" stroke-width="27"
+                d="M 722 975 Q 693 987 711 1014" />
+              <path pathLength="1" data-essence-growth="0.633 0.672" stroke-width="20"
+                d="M 632 996 C 588 1015 603 963 612 943 Q 632 891 659 832" />
+              <path pathLength="1" data-essence-growth="0.638 0.678" stroke-width="36"
+                d="M 616 960 C 597 1012 575 1055 548 1037 C 508 1016 487 987 413 966" />
+              <path pathLength="1" data-essence-growth="0.650 0.688" stroke-width="44"
+                d="M 629 1000 C 603 1029 599 1062 583 1083 C 577 1101 564 1074 556 1062 Q 534 1029 504 1009" />
+              <path pathLength="1" data-essence-growth="0.663 0.700" stroke-width="39"
+                d="M 541 1053 C 544 1082 510 1092 464 1081 C 412 1067 352 1090 318 1102" />
+              <path pathLength="1" data-essence-growth="0.694 0.721" stroke-width="18"
+                d="M 344 1094 C 297 1104 238 1128 167 1154" />
+              <path pathLength="1" data-essence-growth="0.690 0.713" stroke-width="26"
+                d="M 394 1087 Q 365 1101 351 1132" />
+              <path pathLength="1" data-essence-growth="0.671 0.716" stroke-width="47"
+                d="M 534 1069 C 536 1093 484 1085 500 1113 C 520 1139 534 1115 550 1138 Q 567 1156 576 1181" />
+              <path pathLength="1" data-essence-growth="0.691 0.733" stroke-width="35"
+                d="M 499 1103 C 478 1156 437 1171 402 1201 C 352 1248 298 1301 246 1362" />
+              <path pathLength="1" data-essence-growth="0.713 0.727" stroke-width="11"
+                d="M 424 1179 Q 399 1184 368 1203" />
+              <path pathLength="1" data-essence-growth="0.680 0.723" stroke-width="25"
+                d="M 576 1085 C 595 1079 590 1100 613 1120 C 642 1142 674 1110 688 1085 Q 721 1054 804 1035" />
+              <path pathLength="1" data-essence-growth="0.697 0.733" stroke-width="24"
+                d="M 686 1087 C 696 1072 699 1094 704 1099 Q 714 1106 733 1107" />
+              <path pathLength="1" data-essence-growth="0.704 0.726" stroke-width="21"
+                d="M 683 1101 Q 674 1118 699 1138" />
+              <path pathLength="1" data-essence-growth="0.703 0.735" stroke-width="16"
+                d="M 643 1121 C 636 1132 665 1145 692 1187" />
+              <path pathLength="1" data-essence-growth="0.692 0.723" stroke-width="27"
+                d="M 583 1095 C 590 1122 623 1122 615 1143 Q 604 1162 629 1170" />
+              <path pathLength="1" data-essence-growth="0.706 0.746" stroke-width="31"
+                d="M 617 1135 C 598 1150 606 1180 579 1208 Q 559 1236 538 1265" />
+              <path pathLength="1" data-essence-growth="0.713 0.741" stroke-width="17"
+                d="M 566 1154 C 562 1173 544 1183 528 1201" />
+              <path pathLength="1" data-essence-growth="0.724 0.746" stroke-width="17"
+                d="M 569 1165 C 575 1192 595 1184 599 1226" />
+
+              <!-- Lower ribbons and their loops continue the fine tail of the pointed shoot. -->
+              <path pathLength="1" data-essence-growth="0.747 0.797" stroke-width="18"
+                d="M 599 1183 C 584 1205 565 1241 527 1285 C 496 1317 471 1346 488 1372 C 507 1404 566 1392 551 1369 C 531 1355 502 1389 514 1413" />
+              <path pathLength="1" data-essence-growth="0.769 0.798" stroke-width="15"
+                d="M 514 1300 Q 550 1271 612 1236" />
+              <path pathLength="1" data-essence-growth="0.79 0.824" stroke-width="20"
+                d="M 513 1403 C 516 1435 560 1457 615 1438 C 650 1423 664 1399 684 1394" />
+              <path pathLength="1" data-essence-growth="0.811 0.849" stroke-width="55"
+                d="M 638 1430 C 665 1415 674 1385 704 1390 C 743 1383 755 1424 719 1449" />
+              <path pathLength="1" data-essence-growth="0.843 0.88" stroke-width="23"
+                d="M 725 1445 C 675 1498 576 1495 505 1461 C 442 1433 401 1408 343 1420" />
+              <path pathLength="1" data-essence-growth="0.873 0.905" stroke-width="89"
+                d="M 345 1421 C 280 1426 258 1469 298 1496 Q 325 1516 365 1525" />
+              <path pathLength="1" data-essence-growth="0.892 0.921" stroke-width="19"
+                d="M 352 1519 C 427 1545 559 1543 628 1518 C 684 1502 703 1513 735 1527" />
+              <path pathLength="1" data-essence-growth="0.911 0.949" stroke-width="20"
+                d="M 568 1534 C 627 1520 730 1479 789 1440 C 854 1398 907 1401 939 1418 C 982 1439 961 1481 929 1504 C 904 1523 872 1501 881 1481 C 894 1452 934 1456 959 1470" />
+              <path pathLength="1" data-essence-growth="0.935 0.963" stroke-width="17"
+                d="M 952 1468 C 996 1502 1037 1500 1071 1484 Q 1094 1476 1112 1478" />
+              <path pathLength="1" data-essence-growth="0.952 0.978" stroke-width="22"
+                d="M 1081 1479 C 1052 1474 1030 1454 1038 1426 C 1056 1387 1109 1406 1100 1434" />
+              <path pathLength="1" data-essence-growth="0.958 0.985" stroke-width="54"
+                d="M 1077 1480 C 1128 1460 1169 1498 1149 1529 C 1137 1562 1124 1583 1097 1595" />
+              <path pathLength="1" data-essence-growth="0.977 0.999" stroke-width="23"
+                d="M 1129 1576 C 1099 1612 1035 1626 1006 1591 C 989 1570 1019 1519 1040 1540 C 1058 1557 1013 1591 981 1597" />
+              <path pathLength="1" data-essence-growth="0.91 0.936" stroke-width="42"
+                d="M 627 1520 C 690 1500 729 1515 776 1559" />
+              <path pathLength="1" data-essence-growth="0.93 0.967" stroke-width="15"
+                d="M 763 1550 C 819 1596 894 1624 980 1596" />
+              <path pathLength="1" data-essence-growth="0.915 0.959" stroke-width="24"
+                d="M 628 1519 C 571 1536 526 1573 468 1591 C 421 1609 373 1631 317 1620 C 246 1610 229 1554 178 1542" />
+              <path pathLength="1" data-essence-growth="0.956 0.987" stroke-width="50"
+                d="M 189 1542 C 158 1531 128 1536 137 1569 C 145 1597 196 1588 219 1591" />
+              <path pathLength="1" data-essence-growth="0.965 0.995" stroke-width="16"
+                d="M 205 1589 C 282 1593 310 1668 387 1662 C 448 1661 472 1602 521 1596" />
+              <path pathLength="1" data-essence-growth="0.944 0.972" stroke-width="27"
+                d="M 375 1621 C 400 1618 439 1601 436 1575" />
+              <path pathLength="1" data-essence-growth="0.916 0.947" stroke-width="26"
+                d="M 590 1548 C 552 1568 532 1579 517 1596" />
+              <path pathLength="1" data-essence-growth="0.939 0.964" stroke-width="41"
+                d="M 517 1596 C 586 1597 667 1596 698 1657 Q 715 1679 717 1704" />
+              <path pathLength="1" data-essence-growth="0.949 0.967" stroke-width="27"
+                d="M 585 1601 C 631 1614 609 1655 666 1647 Q 697 1645 708 1680" />
+              <path pathLength="1" data-essence-growth="0.957 0.978" stroke-width="18"
+                d="M 716 1691 C 728 1729 673 1772 644 1750 C 620 1732 653 1702 681 1712 C 716 1720 713 1740 697 1771" />
+              <path pathLength="1" data-essence-growth="0.973 1" stroke-width="27"
+                d="M 706 1753 C 696 1790 672 1804 642 1805 C 598 1810 535 1786 505 1827 Q 497 1838 498 1847" />
+              <path pathLength="1" data-essence-growth="0.978 0.998" stroke-width="45"
+                d="M 670 1784 C 716 1793 772 1774 787 1740 Q 795 1719 778 1729" />
+            </g>
+            <g fill="white">
+              <ellipse data-essence-growth="0.19 0.23" cx="1061" cy="86" rx="53" ry="62" />
+              <ellipse data-essence-growth="0.476 0.518" cx="850" cy="546" rx="47" ry="48" />
+              <ellipse data-essence-growth="0.779 0.808" cx="452" cy="1360" rx="34" ry="56" />
+              <ellipse data-essence-growth="0.939 0.962" cx="948" cy="1552" rx="48" ry="59" />
+            </g>
+          </mask>
+          <image class="essence-silver" href="/images/pattern2.png" width="1252" height="1872" />
+        </svg>
+
+        <p class="essence-copy" style="--x:44.79564; --y:933.042; --copy-width:450.72" data-essence-growth="0.057 0.145">
+          Питательная среда серебряной<br /> поросли — ваша собственная<br /> жизнь
+        </p>
+        <p class="essence-copy" style="--x:789.7998; --y:1152; --copy-width:443.37" data-essence-growth="0.196 0.285">
+          Она чутко реагирует на<br /> эмоции, мысли и чувства,<br /> постепенно воплощая их<br /> в материальной форме
+        </p>
+        <p class="essence-copy" style="--x:193.5955; --y:1613.667; --copy-width:446.4" data-essence-growth="0.534 0.627">
+          Острый побег может стать<br /> отражением как тревоги,<br /> так и сильного восторга
+        </p>
+        <p class="essence-copy" style="--x:640; --y:2071.334; --copy-width:455.61" data-essence-growth="0.739 0.831">
+          а мягкий завиток показывать<br /> спокойствие или тихую грусть
+        </p>
+        <p class="essence-copy" style="--x:193.5954; --y:2495.673; --copy-width:455.61" data-essence-growth="0.909 0.98">
+          Каждый узор приобретает свой<br /> смысл опираясь на человека,<br /> который его вырастил
+        </p>
+      </section>
+
+      <section class="consultation" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
+        <img class="consultation-layer consultation-ornament" style="--x:18.9648; --y:2762.666; --w:1100.98" src="/images/patternforheadings 5.svg" alt="" />
+        <h2 class="script-heading" id="consultation-title">
+          <span class="consultation-mobile-title">Чтение поросли</span>
+          <span class="consultation-layer" style="--x:44.79541; --y:2726">Но этот смысл может</span>
+          <span class="consultation-layer" style="--x:391.8896; --y:2801">быть непонятен</span>
+        </h2>
+        <div class="consultation-visual">
+          <img class="consultation-layer" style="--x:44.79541; --y:2959.892; --w:451.28" src="/images/scientist2.png" alt="Специалист рассматривает серебряный браслет" />
+          <img class="consultation-layer" style="--x:378.3716; --y:3115.068; --w:243.78" src="/images/scientist1.png" alt="Специалист изучает серебряный узор" />
+          <svg class="consultation-layer consultation-pattern" style="--x:44.79541; --y:2967.983; --w:613.98" viewBox="0 0 614 420" preserveAspectRatio="none" aria-hidden="true">
+            <mask id="consultation-growth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="614" height="420">
+              <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" data-consultation-growth="0 .14" stroke-width="24" d="M 578 6 C 599 7 605 31 582 44 C 569 50 551 45 541 59 C 527 81 505 91 492 92" />
+                <path pathLength="1" data-consultation-growth=".055 .145" stroke-width="19" d="M 579 8 C 560 12 552 29 550 46 Q 552 53 572 45" />
+                <path pathLength="1" data-consultation-growth=".092 .18" stroke-width="21" d="M 529 67 C 553 37 508 24 529 6" />
+                <path pathLength="1" data-consultation-growth=".114 .21" stroke-width="22" d="M 529 66 C 509 49 476 63 480 83 C 483 100 496 89 504 98" />
+                <path pathLength="1" data-consultation-growth=".145 .29" stroke-width="19" d="M 505 61 C 488 82 499 93 505 99 C 526 122 497 148 477 152 C 464 156 454 155 448 148" />
+                <path pathLength="1" data-consultation-growth=".263 .37" stroke-width="20" d="M 483 151 C 477 170 460 185 462 198 C 450 189 445 177 452 165 Q 465 151 474 156" />
+                <path pathLength="1" data-consultation-growth=".279 .414" stroke-width="18" d="M 474 158 C 493 183 502 146 521 151 Q 545 156 557 159" />
+                <path pathLength="1" data-consultation-growth=".329 .457" stroke-width="11" d="M 498 172 C 521 180 547 174 558 159 Q 575 137 565 126" />
+                <path pathLength="1" data-consultation-growth=".28 .374" stroke-width="16" d="M 464 155 C 463 144 449 141 454 139 Q 461 145 470 133" />
+                <path pathLength="1" data-consultation-growth=".275 .398" stroke-width="16" d="M 453 150 C 438 165 422 158 415 144 C 401 121 379 133 369 140" />
+                <path pathLength="1" data-consultation-growth=".322 .413" stroke-width="12" d="M 448 147 C 461 117 458 98 437 116 C 425 126 429 148 440 155" />
+                <path pathLength="1" data-consultation-growth=".342 .429" stroke-width="14" d="M 449 153 C 438 133 428 129 412 131 C 395 131 385 131 373 137" />
+                <path pathLength="1" data-consultation-growth=".395 .495" stroke-width="19" d="M 376 138 C 362 157 342 156 339 144 C 343 124 361 103 374 106 C 386 110 379 127 371 141" />
+                <path pathLength="1" data-consultation-growth=".407 .525" stroke-width="23" d="M 371 138 C 350 158 343 187 347 209 C 350 229 333 250 323 267" />
+                <path pathLength="1" data-consultation-growth=".452 .55" stroke-width="20" d="M 354 160 C 338 145 332 152 325 174 C 318 194 316 200 306 199 Q 297 196 304 205" />
+                <path pathLength="1" data-consultation-growth=".469 .565" stroke-width="14" d="M 346 173 C 329 184 331 218 326 236 Q 321 251 298 256" />
+                <path pathLength="1" data-consultation-growth=".504 .577" stroke-width="15" d="M 344 219 C 355 207 372 195 386 210" />
+                <path pathLength="1" data-consultation-growth=".519 .637" stroke-width="19" d="M 330 253 C 320 273 317 293 294 293 C 277 294 270 315 281 323 Q 289 325 298 308" />
+                <path pathLength="1" data-consultation-growth=".524 .673" stroke-width="23" d="M 326 251 C 312 250 292 259 277 270 C 267 278 252 265 241 260 C 224 254 209 265 191 251" />
+                <path pathLength="1" data-consultation-growth=".553 .683" stroke-width="16" d="M 301 257 C 287 260 271 239 253 231 C 224 216 218 242 197 252" />
+                <path pathLength="1" data-consultation-growth=".601 .71" stroke-width="16" d="M 273 267 C 275 282 274 291 274 306" />
+                <path pathLength="1" data-consultation-growth=".618 .718" stroke-width="20" d="M 254 266 C 235 262 239 237 225 238 Q 214 239 195 252" />
+                <path pathLength="1" data-consultation-growth=".657 .766" stroke-width="19" d="M 206 245 C 189 262 172 270 153 276 C 132 293 119 275 104 284 C 88 292 78 298 63 301" />
+                <path pathLength="1" data-consultation-growth=".69 .795" stroke-width="17" d="M 181 254 C 161 258 174 233 163 229 C 155 224 158 208 166 211 C 179 221 171 251 158 273" />
+                <path pathLength="1" data-consultation-growth=".722 .829" stroke-width="18" d="M 154 276 C 151 259 160 238 145 236 C 130 225 114 217 121 218 C 131 219 123 188 118 194 C 110 202 118 212 129 223" />
+                <path pathLength="1" data-consultation-growth=".771 .852" stroke-width="12" d="M 130 223 C 111 209 91 208 81 215 C 66 225 82 236 94 225 Q 104 218 118 218" />
+                <path pathLength="1" data-consultation-growth=".733 .858" stroke-width="23" d="M 156 274 C 158 295 171 292 182 316 Q 191 332 183 337" />
+                <path pathLength="1" data-consultation-growth=".753 .864" stroke-width="18" d="M 154 279 C 135 285 112 276 115 289 C 107 299 110 319 95 322 C 86 320 87 308 85 298" />
+                <path pathLength="1" data-consultation-growth=".763 .832" stroke-width="16" d="M 107 283 Q 88 282 84 268" />
+                <path pathLength="1" data-consultation-growth=".802 .952" stroke-width="22" d="M 77 296 C 58 297 47 319 34 335 C 18 347 0 310 13 293 Q 17 289 22 289" />
+                <path pathLength="1" data-consultation-growth=".846 1" stroke-width="19" d="M 94 315 C 84 340 87 363 78 383 C 70 396 75 412 81 409 C 89 406 82 377 84 360" />
+                <path pathLength="1" data-consultation-growth=".341 .392" stroke-width="14" d="M 475 162 Q 499 178 520 156" />
+                <path pathLength="1" data-consultation-growth=".388 .439" stroke-width="12" d="M 546 168 Q 560 154 575 154" />
+                <path pathLength="1" data-consultation-growth=".415 .465" stroke-width="14" d="M 332 153 Q 331 142 321 131" />
+                <path pathLength="1" data-consultation-growth=".723 .777" stroke-width="13" d="M 148 267 Q 137 253 111 273" />
+                <path pathLength="1" data-consultation-growth=".779 .836" stroke-width="14" d="M 150 280 C 143 285 144 303 131 302 Q 123 302 120 291" />
+              </g>
+            </mask>
+            <image class="consultation-silver" href="/images/thelastpattern.png" width="614" height="420" />
+          </svg>
+        </div>
+        <p class="consultation-layer" style="--x:672.6553; --y:2997; --w:562.55">
+          Поэтому мы предлагаем<br /> индивидуальные встречи<br /> со специалистом, который<br /> расскажет, что означают узоры
+        </p>
+        <p class="consultation-layer" style="--x:671.4658; --y:3189; --w:562.01">
+          Вам помогут проследить историю<br /> роста, заметить скрытые детали<br /> и понять их связь с вашим жизненным<br /> опытом, но значение каждого побега<br /> сможете определить только вы
+        </p>
+        <button class="consultation-layer consultation-signup email-trigger" style="--x:671.4658; --y:3381.334" type="button" aria-haspopup="dialog" aria-controls="email-dialog" aria-expanded="false">
+          Записаться<img class="email-trigger-ornament" src="/images/forbutton1.svg" alt="" width="271" height="41" />
+        </button>
+      </section>
+
+      <section class="order-scene" id="order" tabindex="-1" aria-labelledby="order-title">
+        <div class="order-art" aria-hidden="true">
+          <img class="order-layer order-box" style="--x:412; --y:3732; --w:868" src="/images/box3.png" width="868" height="620" alt="" />
+          <img class="order-layer order-glow" style="--x:0; --y:3785.865; --w:1280" src="/images/gradient.svg" width="1280" height="567" alt="" />
+          <img class="order-layer order-silver" style="--x:698; --y:3933; --w:571" src="/images/firstpiece.png" width="546" height="329" alt="" />
+        </div>
+        <img class="order-layer order-ornament" style="--x:113.144; --y:3593.516; --w:1029.11" src="/images/patternforheading6.svg" width="1030" height="271" alt="" />
+        <h2 class="script-heading order-title" id="order-title">
+          <span class="order-layer" style="--x:141.7134; --y:3599">Какую форму</span>
+          <span class="order-layer" style="--x:428.2866; --y:3706">примете вы?</span>
+        </h2>
+        <p class="order-layer" style="--x:48.73682; --y:3929; --w:562.01">
+          Позвольте живому серебру рассказать<br /> вашу историю.<br /> возможно, в его узорах вы откроете<br /> то, чего прежде в себе не замечали
+        </p>
+        <button class="order-layer order-button email-trigger" style="--x:48.73682; --y:4103" type="button" aria-haspopup="dialog" aria-controls="email-dialog" aria-expanded="false">
+          Заказать<img class="email-trigger-ornament" src="/images/forbutton2.svg" alt="" width="206" height="41" />
+        </button>
+        <p class="order-credits">Автор: Мария Драчева<br />Куратор: Пащенко Олег</p>
+      </section>
+
+    </main>
+    <dialog class="email-dialog" id="email-dialog" aria-label="Электронная почта">
+      <img class="email-dialog-background" src="/images/backgroundforform.svg" width="1280" height="800" alt="" />
+      <form class="email-dialog-form" novalidate>
+        <button class="email-dialog-close" type="button" aria-label="Закрыть">
+          <img src="/images/x.svg" width="15" height="15" alt="" />
+        </button>
+        <p class="email-dialog-title">Благодарим за ваш интерес!<br /> Оставьте почту, и мы<br /> согласуем все</p>
+        <div class="email-dialog-field">
+          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="ваш email" aria-label="Ваш email" aria-describedby="email-dialog-message" required autofocus />
+          <img class="email-placeholder" src="/images/ваш email.svg" width="106" height="14" alt="" />
+          <button class="email-dialog-submit" type="submit" aria-label="Отправить"><span class="email-submit-arrow" aria-hidden="true"></span></button>
+        </div>
+        <p class="email-dialog-message" id="email-dialog-message" role="status"></p>
+      </form>
+    </dialog>
+    <div class="site-grain" popover="manual" aria-hidden="true">
+      <img src="/images/texture.png" width="1280" height="4267" alt="" />
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

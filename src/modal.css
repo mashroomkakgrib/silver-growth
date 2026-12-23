@@ -1,0 +1,197 @@
+.email-trigger {
+  white-space: nowrap;
+  transition: color 275ms ease;
+}
+
+.email-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #cbdfee;
+}
+
+.email-trigger-ornament {
+  position: absolute;
+  inset: calc(50% + 5 * var(--design-unit)) auto auto calc(50% + 7 * var(--design-unit));
+  translate: -50% -50%;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 275ms ease;
+}
+
+.consultation-signup .email-trigger-ornament {
+  width: calc(271 * var(--design-unit));
+}
+
+.order-button .email-trigger-ornament {
+  width: calc(206 * var(--design-unit));
+}
+
+.email-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .email-trigger-ornament {
+  opacity: 1;
+}
+
+.email-dialog-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.email-dialog {
+  --design-unit: calc(100cqw / 1280);
+  --dialog-unit: min(var(--design-unit), calc(100svh / 442));
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  isolation: isolate;
+  color: #a1c8e5;
+  background: transparent;
+  font: calc(26 * var(--dialog-unit)) / 1.2 Constantine, serif;
+}
+
+.email-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.email-dialog::backdrop {
+  background: transparent;
+}
+
+.email-dialog-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.email-dialog-form {
+  position: relative;
+  width: calc(795 * var(--dialog-unit));
+  height: calc(402 * var(--dialog-unit));
+  border-radius: calc(8 * var(--dialog-unit));
+  background: #2a2726;
+}
+
+.email-dialog-title {
+  position: absolute;
+  inset: calc(86 * var(--dialog-unit)) 0 auto;
+  font: calc(36 * var(--dialog-unit)) / calc(43 * var(--dialog-unit)) Constantine, serif;
+  text-align: center;
+}
+
+.email-dialog button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.email-dialog .email-dialog-close {
+  position: absolute;
+  top: calc(12 * var(--dialog-unit));
+  right: calc(17 * var(--dialog-unit));
+  display: grid;
+  width: calc(30 * var(--dialog-unit));
+  height: calc(30 * var(--dialog-unit));
+  place-items: center;
+}
+
+.email-dialog-close img {
+  width: calc(15 * var(--dialog-unit));
+  height: auto;
+}
+
+.email-dialog-field {
+  position: absolute;
+  top: calc(275 * var(--dialog-unit));
+  left: calc(50% + var(--dialog-unit));
+  width: calc(553 * var(--dialog-unit));
+  translate: -50% 0;
+}
+
+.email-dialog input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: calc(42 * var(--dialog-unit));
+  margin: 0;
+  padding: 0 calc(48 * var(--dialog-unit)) 0 calc(11 * var(--dialog-unit));
+  border: 0;
+  color: #cbdfee;
+  background: url("../images/emailbackground.svg") center / 100% 100% no-repeat;
+  font: calc(20 * var(--dialog-unit)) / 1.2 Constantine, serif;
+}
+
+.email-dialog input::placeholder {
+  color: transparent;
+}
+
+.email-placeholder {
+  position: absolute;
+  top: 50%;
+  left: calc(11 * var(--dialog-unit));
+  width: calc(106 * var(--dialog-unit));
+  height: auto;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.email-dialog input:not(:placeholder-shown) + .email-placeholder {
+  visibility: hidden;
+}
+
+.email-dialog input:focus {
+  outline: none;
+}
+
+.email-dialog-close:focus-visible {
+  outline: 1px solid #cbdfee;
+  outline-offset: 2px;
+}
+
+.email-dialog-submit {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: calc(48 * var(--dialog-unit));
+  transition: color 275ms ease;
+}
+
+.email-dialog-submit:is(:hover, :focus-visible) {
+  color: #cbdfee;
+  outline: none;
+}
+
+.email-submit-arrow {
+  width: calc(24 * var(--dialog-unit));
+  height: calc(12 * var(--dialog-unit));
+  background: currentColor;
+  mask: url("../images/arrowsenddefult.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.email-dialog-message {
+  position: absolute;
+  inset: calc(327 * var(--dialog-unit)) calc(121 * var(--dialog-unit)) auto;
+  color: #cbdfee;
+  font-size: calc(18 * var(--dialog-unit));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-trigger,
+  .email-trigger-ornament,
+  .email-dialog-submit {
+    transition: none;
+  }
+}

@@ -1,0 +1,30 @@
+@media (prefers-reduced-motion: no-preference) {
+  .intro-pending :is(.hero-glow, .title-ornament, #landing-title, .landing-nav, .hero-silver, .hero-tagline) {
+    opacity: 0;
+  }
+
+  .intro-playing .hero-glow {
+    animation: title-appear 780ms ease-out both;
+  }
+
+  .intro-playing .title-ornament {
+    animation: title-appear 760ms ease-out 120ms both;
+  }
+
+  .intro-playing :is(#landing-title, .landing-nav) {
+    animation: title-appear 820ms ease-out 280ms both;
+  }
+
+  .intro-playing .hero-silver {
+    animation: title-appear 850ms ease-out 530ms both;
+  }
+
+  .intro-playing .hero-tagline {
+    animation: title-appear 840ms ease-out 600ms both;
+  }
+}
+
+@keyframes title-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

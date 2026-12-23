@@ -1,0 +1,46 @@
+.essence {
+  /* The last Figma frame starts with the wrist scene, already rendered above. */
+  --essence-origin: 683;
+
+  position: relative;
+  z-index: 1;
+  height: calc((2726 - var(--essence-origin)) * var(--design-unit));
+}
+
+.essence-pattern {
+  position: absolute;
+  top: calc((794.1836 - var(--essence-origin)) * var(--design-unit));
+  left: calc(14.45215 * var(--design-unit));
+  width: calc(1251.096 * var(--design-unit));
+  height: calc(1871.78 * var(--design-unit));
+  pointer-events: none;
+}
+
+.essence-copy {
+  position: absolute;
+  top: calc((var(--y) - var(--essence-origin)) * var(--design-unit));
+  left: calc(var(--x) * var(--design-unit));
+  width: calc(var(--copy-width) * var(--design-unit));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .essence.is-growing .essence-silver {
+    mask: url("#essence-growth-mask");
+  }
+
+  .essence-pattern path[data-essence-growth] {
+    stroke-dasharray: var(--essence-reveal, 0) 1;
+    opacity: min(1, calc(var(--essence-reveal, 0) * 90));
+  }
+
+  .essence-pattern ellipse[data-essence-growth] {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(var(--essence-reveal, 0));
+  }
+
+  .essence.is-growing .essence-copy {
+    opacity: var(--essence-reveal, 0);
+    transform: translateY(calc((1 - var(--essence-reveal, 0)) * 8 * var(--design-unit)));
+  }
+}

@@ -1,0 +1,60 @@
+.loader {
+  display: none;
+}
+
+.loader-active {
+  overflow: hidden;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
+
+.loader-active .landing-frame {
+  pointer-events: none;
+}
+
+.loader-active .loader {
+  --design-unit: calc(100cqw / 1280);
+  --loader-unit: min(var(--design-unit), calc(100svh / 340));
+  display: block;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  touch-action: none;
+  background-color: #2a2726;
+}
+
+.loader-pattern,
+.loader-glow {
+  position: absolute;
+  display: block;
+}
+
+.loader-pattern {
+  top: calc(50% - 148.1722 * var(--loader-unit));
+  left: calc(50% - 194.6132 * var(--loader-unit));
+  width: calc(389.23 * var(--loader-unit));
+  height: calc(296.34 * var(--loader-unit));
+  z-index: 2;
+}
+
+.loader-glow {
+  /* The PNG includes the textured effect's transparent export padding. */
+  top: calc(50% - 210.5 * var(--loader-unit));
+  left: calc(50% - 224 * var(--loader-unit));
+  width: calc(448 * var(--loader-unit));
+  height: auto;
+}
+
+.loader-pattern path {
+  stroke-dasharray: var(--revealed, 0) 1;
+  opacity: min(1, calc(var(--revealed, 0) * 90));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-pattern,
+  .loader-glow {
+    display: none;
+  }
+}

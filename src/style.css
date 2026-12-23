@@ -1,0 +1,405 @@
+@font-face {
+  font-family: "Wolgast Two";
+  src: url("../fonts/Wolgast Two Normal Cyr.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Constantine;
+  src: url("../fonts/Constantine.ttf") format("truetype");
+  font-display: swap;
+}
+
+@property --hero-float-phase {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+:root {
+  color: #a1c8e5;
+  background-color: #2a2726;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+body {
+  container-type: inline-size;
+}
+
+.landing-frame {
+  /* One Figma unit at the frame's reference width. */
+  --design-width: 1280;
+  --frame-height: 4267;
+  --design-unit: calc(100cqw / var(--design-width));
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: calc(var(--frame-height) * var(--design-unit));
+  padding-block-start: calc(3330 * var(--design-unit));
+  font: calc(26 * var(--design-unit)) / calc(31 * var(--design-unit)) Constantine, serif;
+  background-color: #2a2726;
+}
+
+/* The scenes share the coordinate system of the 1280px Figma frame. */
+.scene {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--scene-top, 0) * var(--design-unit));
+  height: calc((var(--scene-end) - var(--scene-top, 0)) * var(--design-unit));
+}
+
+.layer {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--design-unit));
+  top: calc((var(--y, 0) - var(--scene-top, 0)) * var(--design-unit));
+}
+
+:is(img, svg.question-ornament, svg.jewelry-ornament, svg.contact-ornament).layer {
+  display: block;
+  width: calc(var(--image-width) * var(--design-unit));
+  height: auto;
+  pointer-events: none;
+}
+
+.script-heading {
+  font: calc(75 * var(--design-unit)) / 1.54 "Wolgast Two", cursive;
+  white-space: nowrap;
+}
+
+.introduction {
+  --scene-end: 1950;
+}
+
+.hero-glow {
+  --x: 54.4;
+  --y: 294.81;
+  width: calc(1171.2 * var(--design-unit));
+  height: calc(586.62 * var(--design-unit));
+  border-radius: 50%;
+  /* Sample the Figma stops before alpha compositing to retain the blue hue. */
+  background: radial-gradient(
+    ellipse calc(470 * var(--design-unit)) calc(270 * var(--design-unit))
+      at calc(580 * var(--design-unit)) calc(318 * var(--design-unit)),
+    #2a2524 10%,
+    rgb(72 78 84 / 75%) 32.5%,
+    rgb(102 119 133 / 50%) 55%,
+    rgb(131 159 181 / 25%) 77.5%,
+    rgb(161 200 229 / 0%) 100%
+  );
+}
+
+.title-ornament {
+  --x: 44.8;
+  --y: 29.82;
+  --image-width: 1191;
+  display: block;
+  width: calc(var(--image-width) * var(--design-unit));
+  height: auto;
+  pointer-events: none;
+}
+
+.title-star {
+  /* SVG user units are scaled by the ornament's viewBox. */
+  animation: hero-levitation var(--star-duration) linear var(--star-delay) infinite;
+  transform: translate(
+    calc(sin(var(--hero-float-phase)) * var(--star-x)),
+    calc(cos(var(--hero-float-phase)) * var(--star-y))
+  );
+}
+
+.title-star:nth-of-type(even) {
+  animation-direction: reverse;
+}
+
+#landing-title {
+  font-size: calc(137.46 * var(--design-unit));
+}
+
+.title-first {
+  --x: 55.2;
+  --y: 25.45;
+}
+
+.title-second {
+  --x: 766.41;
+  --y: 111.12;
+}
+
+.landing-nav {
+  --y: 272.04;
+  padding: 0;
+  font-size: calc(20 * var(--design-unit));
+  line-height: calc(24 * var(--design-unit));
+  list-style: none;
+  white-space: nowrap;
+}
+
+.landing-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-nav li {
+  transition: color 250ms ease;
+}
+
+.landing-nav li:is(:hover, :focus-within) {
+  color: #edf7ff;
+}
+
+main > section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.nav-about { --x: 193.6; }
+.nav-essence { --x: 475.16; }
+.nav-consultation { --x: 708.16; }
+.nav-order { --x: 988.02; }
+
+.hero-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: hero-levitation 6.4s linear infinite;
+  transform: translate(
+    calc(sin(var(--hero-float-phase)) * 2.5 * var(--design-unit) * var(--float-amplitude, 1)),
+    calc(cos(var(--hero-float-phase)) * -5 * var(--design-unit) * var(--float-amplitude, 1))
+  );
+}
+
+@keyframes hero-levitation {
+  to { --hero-float-phase: 1turn; }
+}
+
+.first-pattern {
+  --x: 77.19;
+  --y: 528.42;
+  display: block;
+  width: calc(712 * var(--design-unit));
+  height: auto;
+}
+
+.silver-neck {
+  display: none;
+}
+
+.growth-strokes path {
+  stroke-dasharray: var(--revealed, 0) 1;
+  opacity: min(1, calc(var(--revealed, 0) * 60));
+}
+
+.growth-stars ellipse {
+  transform: scale(var(--revealed, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-silver {
+  --x: 379.64;
+  --y: 398.15;
+  --image-width: 546;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .title-star {
+    animation: none;
+    transform: none;
+  }
+
+  .first-pattern image {
+    mask: none;
+  }
+
+  .landing-nav li {
+    transition: none;
+  }
+}
+
+.tagline-first {
+  --x: 355.16;
+  --y: 468.96;
+  width: calc(265.87 * var(--design-unit));
+}
+
+.tagline-second {
+  --x: 738.38;
+  --y: 503.17;
+  width: calc(223.87 * var(--design-unit));
+}
+
+.question-ornament {
+  --x: 524.9;
+  --y: 987.89;
+  --image-width: 706;
+}
+
+.question-first {
+  --x: 548.89;
+  --y: 979.1;
+}
+
+.question-second {
+  --x: 803.2;
+  --y: 1062.65;
+}
+
+.question-copy {
+  --x: 548.89;
+  --y: 1218.08;
+  width: calc(686 * var(--design-unit));
+}
+
+.question-copy p + p {
+  margin-block-start: calc(31 * var(--design-unit));
+}
+
+.jewelry {
+  --scene-top: 1950;
+  --scene-end: 3330;
+}
+
+.jewelry-ornament {
+  --x: 159.45;
+  --y: 1995;
+  --image-width: 794;
+}
+
+#jewelry-title {
+  font-size: calc(109.64 * var(--design-unit));
+}
+
+.jewelry-first {
+  --x: 193.39;
+  --y: 1984;
+}
+
+.jewelry-second {
+  --x: 719.61;
+  --y: 2052;
+}
+
+.jewelry-box {
+  --x: 190;
+  --y: 2286;
+  --image-width: 900;
+}
+
+.layer.jewelry-silver {
+  --x: 460.59;
+  --y: 2416.08;
+  --silver-drop-offset: 60;
+  width: calc(329.42 * var(--design-unit));
+  height: calc(343.06 * var(--design-unit));
+  pointer-events: none;
+}
+
+.silver-portrait {
+  position: absolute;
+  top: calc(50% + var(--silver-drop-offset) * var(--design-unit));
+  left: 50%;
+  width: calc(333.25 * var(--design-unit));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.silver-original {
+  position: absolute;
+  /* Match the Canvas registration: a 340-unit square centred at (260, 167). */
+  left: calc(-90 / 340 * 100%);
+  top: calc(3 / 340 * 100%);
+  width: calc(546 / 340 * 100%);
+  height: auto;
+}
+
+.jewelry-copy {
+  --x: 44.8;
+  --y: 2451;
+  width: calc(388 * var(--design-unit));
+}
+
+.jewelry-detail {
+  --x: 693.8;
+  --y: 2999.86;
+  width: calc(539.34 * var(--design-unit));
+}
+
+.silver-flight {
+  visibility: hidden;
+  width: calc(var(--flight-size, 54) * var(--design-unit));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.silver-flight-pose {
+  position: relative;
+}
+
+.silver-flight canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.silver-flight .silver-original,
+.silver-flight.silver-original-visible canvas {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jewelry-transition-ready .jewelry-silver {
+    visibility: hidden;
+  }
+
+  .silver-detached .growth-raster {
+    clip-path: url(#silver-neck-base);
+  }
+
+  .silver-detached .silver-neck {
+    display: inline;
+  }
+
+  .silver-detached .silver-flight {
+    visibility: visible;
+  }
+
+  .silver-detached .silver-flight.silver-original-visible .silver-original {
+    visibility: visible;
+  }
+
+  .silver-detached .silver-flight-pose {
+    animation: hero-levitation 6.4s linear -1.6s infinite;
+    transform: translate(
+      calc(sin(var(--hero-float-phase)) * 2.5 * var(--design-unit) * var(--flight-float, 0)),
+      calc(cos(var(--hero-float-phase)) * 5 * var(--design-unit) * var(--flight-float, 0))
+    );
+  }
+
+  .jewelry-transition-ready :is(.jewelry-ornament, #jewelry-title .layer) {
+    transform: translateY(calc(var(--title-shift) * var(--design-unit)));
+  }
+
+  .jewelry-transition-ready .jewelry-box {
+    opacity: var(--box-visibility);
+    animation: hero-levitation 9.2s linear -3.2s infinite;
+    transform: translateY(calc(
+      (var(--box-shift) + sin(var(--hero-float-phase)) * 1.6 * var(--box-float)) * var(--design-unit)
+    ));
+  }
+
+  .jewelry-transition-ready :is(.jewelry-copy, .jewelry-detail) {
+    opacity: var(--copy-visibility);
+    transform: translateY(calc(var(--copy-shift) * var(--design-unit)));
+  }
+}
+

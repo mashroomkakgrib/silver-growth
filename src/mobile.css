@@ -1,0 +1,555 @@
+.hero-question,
+.jewelry-display,
+.contact-visual,
+.consultation-visual {
+  display: contents;
+}
+
+.consultation-mobile-title {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .landing-frame {
+    --mobile-gutter: clamp(18px, 5cqw, 38px);
+    --mobile-copy: clamp(16px, 4.1cqw, 22px);
+
+    min-height: 0;
+    padding-block-start: 0;
+    font: var(--mobile-copy) / 1.36 Constantine, serif;
+  }
+
+  .scene {
+    --scene-top: 0;
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
+  :is(.question-copy, .jewelry-copy, .jewelry-detail, .essence-copy,
+    .consultation > p, .order-scene > p:not(.order-credits)) br {
+    display: none;
+  }
+
+  .introduction {
+    --hero-centre: clamp(320px, 52svh, 540px);
+    display: flow-root;
+  }
+
+  .introduction :is(.title-ornament, .title-first, .title-second) {
+    margin-top: calc(60 * var(--design-unit) + 8px);
+  }
+
+  .introduction nav {
+    position: absolute;
+    top: calc(334 * var(--design-unit) + 24px);
+    inset-inline: var(--mobile-gutter);
+    z-index: 1;
+  }
+
+  .landing-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: clamp(15px, 3.8cqw, 22px);
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .landing-nav .layer {
+    position: static;
+  }
+
+  .landing-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 5px;
+  }
+
+  .hero-art {
+    top: calc(var(--hero-centre) - 550 * var(--design-unit));
+  }
+
+  .hero-glow {
+    top: calc(var(--hero-centre) - 230 * var(--design-unit));
+  }
+
+  .hero-tagline {
+    position: absolute;
+    top: calc(var(--hero-centre) - 26px);
+    inset-inline: var(--mobile-gutter);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(72px, 25cqw, 184px);
+    z-index: 1;
+    font-size: clamp(13px, 3.65cqw, 21px);
+    line-height: 1.25;
+  }
+
+  .hero-tagline .layer {
+    position: static;
+    width: auto;
+  }
+
+  .tagline-second {
+    text-align: right;
+  }
+
+  .hero-question {
+    position: relative;
+    display: block;
+    margin-top: calc(var(--hero-centre) + 1130 * var(--design-unit));
+    padding: 28px var(--mobile-gutter) 56px;
+  }
+
+  .question-ornament.layer {
+    top: calc(28px + 18 * var(--design-unit));
+    left: 7%;
+    width: 86%;
+  }
+
+  :is(.question-heading, #contact-title) {
+    font-size: clamp(26px, 8.4cqw, 59px);
+    line-height: 1.13;
+    text-align: center;
+    white-space: normal;
+  }
+
+  :is(.question-heading, #contact-title, #jewelry-title, #order-title) .layer,
+  #order-title .order-layer {
+    position: relative;
+    inset: auto;
+    display: block;
+  }
+
+  .question-copy {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: min(32rem, calc(100% - clamp(56px, 20cqw, 142px)));
+    margin: 30px auto 0 0;
+  }
+
+  .question-copy p + p {
+    margin-top: 16px;
+  }
+
+  .jewelry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 30px var(--mobile-gutter) 64px;
+  }
+
+  #jewelry-title {
+    grid-row: 1;
+    font-size: clamp(39px, 12.2cqw, 87px);
+    line-height: 0.96;
+  }
+
+  #jewelry-title .jewelry-second {
+    text-align: right;
+  }
+
+  .jewelry-ornament.layer {
+    left: 4%;
+    top: calc(30px + 8 * var(--design-unit));
+    width: 91%;
+    z-index: 1;
+  }
+
+  .jewelry-display {
+    position: relative;
+    display: block;
+    grid-row: 2;
+    margin-inline: calc(-1 * var(--mobile-gutter));
+    aspect-ratio: 1.12;
+  }
+
+  .jewelry-box.layer {
+    width: 92%;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .layer.jewelry-silver {
+    --silver-drop-offset: 0;
+    left: 50%;
+    top: 35%;
+    width: 33%;
+    height: 33%;
+    translate: -50% 0;
+  }
+
+  .silver-portrait {
+    width: 100%;
+  }
+
+  .silver-flight {
+    z-index: 2;
+  }
+
+  .silver-flight-pose {
+    /* Its registered portrait contains transparent raster padding. */
+    overflow: clip;
+  }
+
+  .jewelry-copy,
+  .jewelry-detail {
+    position: relative;
+    inset: auto;
+    width: min(100%, 31rem);
+    z-index: 2;
+  }
+
+  .jewelry-detail {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .first-contact {
+    --contact-title-size: clamp(20px, 6.05cqw, 49px);
+    --contact-decoration-width: min(60cqw, 430px);
+    --contact-caption-room: clamp(110px, 20svh, 165px);
+    --contact-unit: min(calc(100cqw / 730), max(0.13px, calc((100svh - var(--contact-caption-room)) / 665)));
+    --contact-scroll-unit: clamp(0.39px, var(--contact-unit), 0.69px);
+    --contact-visual-height: calc(665 * var(--contact-unit));
+    --contact-heading-height: calc(53px + 2.26 * var(--contact-title-size) + 0.18 * var(--contact-decoration-width));
+    --contact-track-height: calc(100svh + var(--contact-length) * var(--contact-scroll-unit));
+    --contact-exit-height: clamp(12px, 5svh, 48px);
+  }
+
+  .contact-heading {
+    box-sizing: border-box;
+    padding: 25px var(--mobile-gutter) 28px;
+  }
+
+  .contact-ornament.layer {
+    inset: calc(14px + 2.26 * var(--contact-title-size)) 0 auto;
+    width: var(--contact-decoration-width);
+    margin-inline: auto;
+  }
+
+  #contact-title {
+    position: relative;
+    font-size: var(--contact-title-size);
+  }
+
+  .contact-artboard {
+    width: 100%;
+    height: calc(var(--contact-visual-height) + var(--contact-caption-room));
+    font: var(--mobile-copy) / 1.25 Constantine, serif;
+  }
+
+  .contact-visual {
+    position: absolute;
+    display: block;
+    inset: 0 0 auto;
+    height: var(--contact-visual-height);
+    /* Intentional bleed of the forearms; their geometry stays registered to the silver. */
+    overflow: clip;
+  }
+
+  .contact-art {
+    left: calc(50% + (var(--art-x, 0) - 640) * var(--contact-unit));
+    top: calc((var(--art-y, 0) + 34) * var(--contact-unit));
+  }
+
+  .contact-morph {
+    left: calc(50% + (var(--metal-x, 0) - 640) * var(--contact-unit));
+    top: calc((var(--metal-y, 0) + 34) * var(--contact-unit));
+  }
+
+  .contact-number {
+    left: var(--mobile-gutter);
+    top: 0;
+    font-size: clamp(35px, 9.5cqw, 66px);
+  }
+
+  .contact-caption .contact-copy,
+  .contact-caption-first .contact-copy {
+    inset: var(--contact-visual-height) var(--mobile-gutter) auto;
+    max-width: 31rem;
+    width: auto;
+    margin: 8px auto 0;
+  }
+
+  .essence {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 20px clamp(8px, 3cqw, 22px);
+    height: auto;
+    padding: 42px var(--mobile-gutter) 54px 0;
+  }
+
+  .essence-pattern {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    grid-column: 1;
+    grid-row: 2 / span 4;
+  }
+
+  .essence-copy {
+    position: relative;
+    inset: auto;
+    width: auto;
+    grid-column: 2;
+  }
+
+  .essence-copy:first-of-type {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding-left: var(--mobile-gutter);
+    font-size: clamp(20px, 5.2cqw, 34px);
+  }
+
+  .consultation,
+  .order-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    height: auto;
+    padding: 36px var(--mobile-gutter) 48px;
+  }
+
+  .consultation > .consultation-layer,
+  .order-scene > :is(p, button).order-layer,
+  .order-credits {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  #consultation-title {
+    position: relative;
+    grid-row: 1;
+    font-size: clamp(29px, 10.1cqw, 68px);
+    line-height: 1.16;
+    text-align: center;
+  }
+
+  #consultation-title .consultation-layer {
+    display: none;
+  }
+
+  .consultation-mobile-title {
+    display: inline;
+  }
+
+  .consultation > .consultation-ornament {
+    position: absolute;
+    inset: calc(30px + 5.3cqw) 4% auto;
+    width: 92%;
+  }
+
+  .consultation > p:first-of-type {
+    margin-top: 14px;
+  }
+
+  .consultation-signup {
+    justify-self: start;
+  }
+
+  .consultation-visual {
+    position: relative;
+    display: block;
+    grid-row: 5;
+    width: min(100%, 37rem);
+    aspect-ratio: 614 / 480;
+    justify-self: center;
+  }
+
+  .consultation-visual img:first-of-type {
+    inset: 0 auto auto 0;
+    width: 73.5%;
+  }
+
+  .consultation-visual img:nth-of-type(2) {
+    inset: 32.3% auto auto 54.3%;
+    width: 39.7%;
+  }
+
+  .consultation-pattern {
+    inset: 1.7% auto auto 0;
+    width: 100%;
+    height: auto;
+  }
+
+  :is(.consultation-signup, .order-button).email-trigger {
+    min-height: 44px;
+    justify-self: start;
+    margin-left: 8px;
+    font-size: clamp(22px, 6cqw, 34px);
+    line-height: 1.2;
+  }
+
+  .email-trigger-ornament {
+    inset: calc(50% + 3px) auto auto calc(50% + 4px);
+  }
+
+  .consultation-signup .email-trigger-ornament {
+    width: calc(100% + 23px);
+  }
+
+  .order-button .email-trigger-ornament {
+    width: calc(100% + 23px);
+  }
+
+  .order-scene {
+    padding-bottom: 0;
+  }
+
+  #order-title {
+    grid-row: 1;
+    position: relative;
+    font-size: clamp(32px, 9cqw, 65px);
+    line-height: 1.05;
+  }
+
+  #order-title span:last-child {
+    text-align: right;
+  }
+
+  .order-ornament.order-layer {
+    inset: 35px 4% auto;
+    width: 92%;
+  }
+
+  .order-art {
+    position: relative;
+    inset: auto;
+    grid-row: 4;
+    grid-column: 1;
+    margin: 0 calc(-1 * var(--mobile-gutter));
+    aspect-ratio: 1.13;
+  }
+
+  .order-box.order-layer {
+    inset: 0 0 auto auto;
+    width: 100%;
+  }
+
+  .order-silver.order-layer {
+    inset: 26% auto auto 32%;
+    width: 66%;
+  }
+
+  .order-glow.order-layer {
+    inset: auto auto 0 -29%;
+    width: 158%;
+  }
+
+  .order-credits {
+    grid-row: 4;
+    grid-column: 1;
+    z-index: 1;
+    padding-bottom: 17px;
+    align-self: end;
+    font-size: clamp(14px, 3.8cqw, 20px);
+    line-height: 1.3;
+  }
+
+  .loader-active .loader {
+    --loader-unit: min(calc(100cqw / 670), calc(100svh / 470));
+  }
+
+  .email-dialog {
+    --dialog-unit: clamp(0.61px, 0.2cqw, 1px);
+    box-sizing: border-box;
+    inset: var(--dialog-viewport-top, 0) 0 auto;
+    height: var(--dialog-viewport-height, 100dvh);
+    padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  .email-dialog[open] {
+    place-items: safe center;
+  }
+
+  .email-dialog-form {
+    box-sizing: border-box;
+    display: grid;
+    width: min(100%, 34rem);
+    height: auto;
+    gap: 20px;
+    padding: 62px clamp(16px, 5cqw, 32px) 25px;
+  }
+
+  .email-dialog-title,
+  .email-dialog-field,
+  .email-dialog-message {
+    position: relative;
+    inset: auto;
+    width: auto;
+    translate: none;
+  }
+
+  .email-dialog-title {
+    font-size: clamp(22px, 5.55cqw, 30px);
+    line-height: 1.18;
+  }
+
+  .email-dialog-title br {
+    display: none;
+  }
+
+  .email-dialog .email-dialog-close {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .email-dialog-close img {
+    width: 15px;
+  }
+
+  .email-dialog input {
+    height: 48px;
+    padding-inline: 12px 50px;
+    font-size: 16px;
+  }
+
+  .email-placeholder {
+    left: 12px;
+    width: 98px;
+  }
+
+  .email-dialog-submit {
+    width: 48px;
+  }
+
+  .email-submit-arrow {
+    width: 24px;
+    height: 12px;
+  }
+
+  .email-dialog-message:empty {
+    display: none;
+  }
+
+  .email-dialog-message {
+    margin-top: -10px;
+    font-size: 15px;
+  }
+
+  .email-dialog-background {
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 768px) and (hover: none) {
+  :is(.email-trigger, .email-dialog-submit):hover:not(:focus-visible, [aria-expanded="true"]) {
+    color: inherit;
+  }
+
+  .email-trigger:hover:not(:focus-visible, [aria-expanded="true"]) .email-trigger-ornament {
+    opacity: 0;
+  }
+}
